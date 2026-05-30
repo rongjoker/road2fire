@@ -56,7 +56,7 @@ async def run_once(crawler: Crawler, dedup: DedupEngine,
             all_new_tweets.extend(new_tweets)
             results["total_new"] += len(new_tweets)
 
-            # 博主之间间隔随机时间，降低被检测风险
+            # 博主之间间隔 3 秒，降低被检测风险
             if len(usernames) > 1:
                 await asyncio.sleep(3)
 
