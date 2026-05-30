@@ -1,16 +1,22 @@
 import pytest
 import os
 import logging
+import tempfile
 from logger import setup_logger, get_logger
 
 
 def test_setup_logger_创建文件():
-    log_path = "/tmp/test_fire40x2discord.log"
+    log_path = os.path.join(tempfile.gettempdir(), "test_fire40x2discord.log")
     if os.path.exists(log_path):
         os.remove(log_path)
     logger = setup_logger("test_app", log_path)
     logger.info("测试消息")
+    for h in logger.handlers:
+        h.flush()
     assert os.path.exists(log_path)
+    with open(log_path, "r", encoding="utf-8") as f:
+        content = f.read()
+    assert "测试消息" in content
 
 
 def test_get_logger_返回相同实例():
@@ -20,5 +26,6 @@ def test_get_logger_返回相同实例():
 
 
 def test_logger_级别设置():
-    logger = setup_logger("test_level", "/tmp/test_level.log", level=logging.INFO)
+    log_path = os.path.join(tempfile.gettempdir(), "test_level.log")
+    logger = setup_logger("test_level", log_path, level=logging.INFO)
     assert logger.level == logging.INFO
