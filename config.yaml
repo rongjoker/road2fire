@@ -1,0 +1,26 @@
+# 抓取间隔（分钟），精确到分钟
+interval_minutes: 60
+
+# Discord Webhook 配置
+discord:
+  webhook_url: "https://discord.com/api/webhooks/你的_webhook_url"
+
+# MySQL 数据库配置
+database:
+  host: "127.0.0.1"
+  port: 3306
+  user: "root"
+  password: "你的密码"
+  database: "fire40x2discord"
+
+# Cookie 文件路径（可自定义）
+cookie_file: "cookies/x_cookies.json"
+
+# Playwright 配置
+playwright:
+  headless: true          # 是否无头模式
+  timeout_ms: 30000       # 页面加载超时（毫秒）
+
+# 要监控的博主列表（X 用户名）
+followed_users:
+  - elonmusk
