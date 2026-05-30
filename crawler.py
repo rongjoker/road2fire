@@ -47,6 +47,7 @@ class Crawler:
         self.context = await p.chromium.launch_persistent_context(
             user_data_dir=self.persistent_dir,
             headless=self.headless,
+            channel="chrome",
             viewport={"width": 1280, "height": 720},
             no_viewport=False,
         )
