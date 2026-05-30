@@ -9,7 +9,6 @@ fire40x2discord — X(Twitter) 推文监控与 Discord 推送工具
 """
 
 import asyncio
-import sys
 import time
 import argparse
 from typing import List
