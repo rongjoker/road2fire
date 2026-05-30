@@ -209,6 +209,20 @@ async def import_cookies_mode(config: dict, cookie_file: str):
         await crawler.stop()
 
 
+async def resend_mode(config: dict):
+    """补推模式：检查数据库中未推送的推文，重新推送。不执行抓取。"""
+    logger = get_logger()
+    db_config = config["database"]
+    db = Database(**db_config)
+    db.create_table()
+
+    notifier = DiscordNotifier(webhook_url=config["discord"]["webhook_url"])
+
+    logger.info("执行补推模式")
+    await push_unpushed_tweets(db, notifier)
+    db.close()
+
+
 def main():
     parser = argparse.ArgumentParser(description="fire40x2discord — X 推文监控工具")
     parser.add_argument("--login", action="store_true",
@@ -219,6 +233,8 @@ def main():
                         help="配置文件路径（默认: config.yaml）")
     parser.add_argument("--import-cookies", metavar="FILE",
                         help="从 JSON 文件导入 Cookie（从 Chrome 扩展导出）")
+    parser.add_argument("--resend", action="store_true",
+                        help="仅重新推送数据库中未推送的推文，不执行抓取")
     args = parser.parse_args()
 
     setup_logger()
@@ -234,6 +250,10 @@ def main():
 
     if args.import_cookies:
         asyncio.run(import_cookies_mode(config, args.import_cookies))
+        return
+
+    if args.resend:
+        asyncio.run(resend_mode(config))
         return
 
     # 默认：守护进程模式
