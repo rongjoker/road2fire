@@ -90,10 +90,12 @@ async def daemon_loop(config: dict):
     login_manager = LoginManager(
         cookie_file=config.get("cookie_file", "cookies/x_cookies.json")
     )
+    pw_config = config.get("playwright", {})
     crawler = Crawler(
         login_manager=login_manager,
-        headless=config.get("playwright", {}).get("headless", True),
-        timeout_ms=config.get("playwright", {}).get("timeout_ms", 30000),
+        headless=pw_config.get("headless", True),
+        timeout_ms=pw_config.get("timeout_ms", 30000),
+        user_data_dir=pw_config.get("user_data_dir"),
     )
     notifier = DiscordNotifier(webhook_url=config["discord"]["webhook_url"])
     dedup = DedupEngine(db)
@@ -151,10 +153,12 @@ async def run_check(config: dict):
     login_manager = LoginManager(
         cookie_file=config.get("cookie_file", "cookies/x_cookies.json")
     )
+    pw_config = config.get("playwright", {})
     crawler = Crawler(
         login_manager=login_manager,
-        headless=config.get("playwright", {}).get("headless", True),
-        timeout_ms=config.get("playwright", {}).get("timeout_ms", 30000),
+        headless=pw_config.get("headless", True),
+        timeout_ms=pw_config.get("timeout_ms", 30000),
+        user_data_dir=pw_config.get("user_data_dir"),
     )
     notifier = DiscordNotifier(webhook_url=config["discord"]["webhook_url"])
     dedup = DedupEngine(db)
@@ -210,7 +214,11 @@ async def _login_mode(config: dict):
     login_manager = LoginManager(
         cookie_file=config.get("cookie_file", "cookies/x_cookies.json")
     )
-    crawler = Crawler(login_manager=login_manager, headless=False)
+    pw_config = config.get("playwright", {})
+    crawler = Crawler(
+        login_manager=login_manager, headless=False,
+        user_data_dir=pw_config.get("user_data_dir"),
+    )
     await crawler.start()
     try:
         success = await crawler.run_login_flow()

@@ -3,7 +3,7 @@ import random
 import asyncio
 from typing import List, Optional
 from datetime import datetime
-from playwright.async_api import async_playwright, Browser, Page
+from playwright.async_api import async_playwright, Browser, BrowserContext, Page
 from models import Tweet
 from login_manager import LoginManager
 from logger import get_logger
@@ -27,29 +27,60 @@ def sanitize_content(text: str) -> str:
 
 
 class Crawler:
-    """Playwright 爬虫，负责抓取 X 博主推文。"""
+    """Playwright 爬虫，负责抓取 X 博主推文。
+
+    支持两种模式：
+    1. 普通模式 — 浏览器 + Cookie 管理（需要手动登录）
+    2. 持久上下文模式 — 复用 Chrome 用户数据目录，直接使用已登录状态
+    """
 
     def __init__(self, login_manager: LoginManager, headless: bool = True,
-                 timeout_ms: int = 30000):
+                 timeout_ms: int = 30000, user_data_dir: str = None):
         self.login_manager = login_manager
         self.headless = headless
         self.timeout_ms = timeout_ms
+        self.user_data_dir = user_data_dir
+        self.playwright = None
         self.browser: Optional[Browser] = None
+        self.context: Optional[BrowserContext] = None
 
     async def start(self):
         """启动浏览器实例。"""
         p = await async_playwright().start()
-        self.browser = await p.chromium.launch(headless=self.headless)
-        logger.info("浏览器已启动")
+        self.playwright = p
+        if self.user_data_dir:
+            # 持久上下文模式：复用 Chrome 用户数据目录
+            # 这样可以直接使用 Chrome 中已有的 X 登录状态
+            self.context = await p.chromium.launch_persistent_context(
+                user_data_dir=self.user_data_dir,
+                headless=self.headless,
+                viewport={"width": 1280, "height": 720},
+                no_viewport=False,
+            )
+            logger.info(f"浏览器已启动（持久上下文模式）")
+        else:
+            # 普通模式：启动独立浏览器实例
+            self.browser = await p.chromium.launch(headless=self.headless)
+            logger.info("浏览器已启动（普通模式）")
 
     async def stop(self):
         """关闭浏览器实例。"""
+        if self.context:
+            await self.context.close()
         if self.browser:
             await self.browser.close()
-            logger.info("浏览器已关闭")
+        if self.playwright:
+            await self.playwright.stop()
+        logger.info("浏览器已关闭")
 
     async def _create_context(self):
-        """创建带 Cookie 的浏览器上下文。"""
+        """创建浏览器上下文。
+
+        持久上下文模式：返回共享的 persistent context。
+        普通模式：创建新上下文并加载 Cookie。
+        """
+        if self.context:
+            return self.context
         context = await self.browser.new_context(
             user_agent=random.choice(USER_AGENTS),
             viewport={"width": 1280, "height": 720},
@@ -58,6 +89,21 @@ class Crawler:
         if cookies:
             await context.add_cookies(cookies)
         return context
+
+    async def _close_context(self, context: BrowserContext):
+        """关闭浏览器上下文。
+
+        持久上下文模式：不关闭共享上下文（只关闭其中的页面）。
+        普通模式：关闭临时上下文。
+        """
+        if self.context:
+            # 持久上下文模式：关闭该上下文中的所有页面
+            pages = context.pages
+            for page in pages:
+                if not page.is_closed():
+                    await page.close()
+        else:
+            await context.close()
 
     async def fetch_user_tweets(self, username: str) -> List[Tweet]:
         """抓取指定博主首页可见的推文列表。"""
@@ -98,8 +144,9 @@ class Crawler:
             logger.error(f"抓取 @{username} 失败: {e}")
             return await self._check_login_status(page, username, error=e)
         finally:
-            await page.close()
-            await context.close()
+            if not page.is_closed():
+                await page.close()
+            await self._close_context(context)
 
         return tweets
 
@@ -171,18 +218,43 @@ class Crawler:
         )
 
     async def run_login_flow(self) -> bool:
-        """打开浏览器让用户手动登录 X，登录后保存 Cookie。"""
-        context = await self._create_context()
-        page = await context.new_page()
-        try:
-            await page.goto("https://x.com/login", wait_until="domcontentloaded")
-            logger.info("登录页面已打开，请在浏览器中手动登录。")
-            print("\n⚠️  登录浏览器已打开。请登录 X，然后按 Enter 键继续。\n")
-            input()
-            cookies = await context.cookies()
-            self.login_manager.save_cookies(cookies)
-            logger.info("登录 Cookie 已保存成功")
-            return True
-        finally:
-            await page.close()
-            await context.close()
+        """打开浏览器让用户手动登录 X，登录后保存 Cookie。
+
+        持久上下文模式：无需登录，直接验证是否已登录。
+        """
+        if self.user_data_dir:
+            logger.info("使用 Chrome 用户数据目录，无需手动登录")
+            # 快速验证是否能访问 X
+            context = await self._create_context()
+            page = await context.new_page()
+            try:
+                await page.goto("https://x.com/home", wait_until="domcontentloaded",
+                                timeout=self.timeout_ms)
+                await asyncio.sleep(3)
+                login_button = await page.query_selector('a[href="/login"]')
+                if login_button:
+                    logger.warning("Chrome 用户数据目录中的 X 未登录，请在 Chrome 中先登录 X")
+                    print("\n⚠️  Chrome 用户数据目录中的 X 似乎未登录。\n"
+                          "请在 Chrome 中登录 X 后重试。\n")
+                    return False
+                logger.info("X 已登录，直接使用现有会话")
+                return True
+            finally:
+                await page.close()
+        else:
+            # 普通模式：打开浏览器手动登录
+            context = await self._create_context()
+            page = await context.new_page()
+            try:
+                await page.goto("https://x.com/login", wait_until="domcontentloaded")
+                logger.info("登录页面已打开，请在浏览器中手动登录。")
+                print("\n⚠️  登录浏览器已打开。请登录 X，然后按 Enter 键继续。\n")
+                input()
+                cookies = await context.cookies()
+                self.login_manager.save_cookies(cookies)
+                logger.info("登录 Cookie 已保存成功")
+                return True
+            finally:
+                await page.close()
+                if not self.context:
+                    await context.close()

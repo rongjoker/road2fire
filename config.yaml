@@ -3,14 +3,14 @@ interval_minutes: 60
 
 # Discord Webhook 配置
 discord:
-  webhook_url: "https://discord.com/api/webhooks/你的_webhook_url"
+  webhook_url: "https://discord.com/api/webhooks/1510245281504165940/Qjz5Okp6vguh47Q2O0lvXCAtEY_T6DdAmGf6nCIdGpyeo0J0r-TaI9xZwsP83wspjY3w"
 
 # MySQL 数据库配置
 database:
   host: "127.0.0.1"
   port: 3306
   user: "root"
-  password: "你的密码"
+  password: "921010"
   database: "fire40x2discord"
 
 # Cookie 文件路径（可自定义）
@@ -20,7 +20,22 @@ cookie_file: "cookies/x_cookies.json"
 playwright:
   headless: true          # 是否无头模式
   timeout_ms: 30000       # 页面加载超时（毫秒）
+  # Chrome 用户数据目录（可选）
+  # 设置后直接复用 Chrome 的登录状态，无需手动登录 X
+  # Windows 默认路径: C:\Users\你的用户名\AppData\Local\Google\Chrome\User Data
+  # Mac 默认路径: ~/Library/Application Support/Google/Chrome
+  user_data_dir: null
 
 # 要监控的博主列表（X 用户名）
 followed_users:
-  - elonmusk
+  - SRxTrades
+  - Money_or_Life_X
+  - OfficialSPX000
+  - FL0WG0D
+  - labubu_trader
+  - ABTradess
+  - CaProtecTrading
+  - KevinXInvest
+  - LordWilliamUK
+  - TrendSpider
+  - JohnsonZ91127
