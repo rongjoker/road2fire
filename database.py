@@ -1,6 +1,6 @@
 import mysql.connector
 from mysql.connector import Error
-from typing import List, Set, Optional, Dict, Any
+from typing import List, Set, Dict, Any
 from models import Tweet
 from logger import get_logger
 
@@ -28,19 +28,21 @@ class Database:
     def execute(self, query: str, params: tuple = None) -> List[Dict[str, Any]]:
         """执行 SQL 语句。SELECT 返回结果列表，其他返回空列表。"""
         conn = self._connect()
-        cursor = conn.cursor(dictionary=True)
+        cursor = None
         try:
+            cursor = conn.cursor(dictionary=True)
             cursor.execute(query, params)
             if query.strip().upper().startswith("SELECT"):
                 return cursor.fetchall()
             conn.commit()
             return []
         except Error as e:
-            logger.error(f"数据库错误: {e}")
+            logger.debug(f"数据库错误: {e}")
             conn.rollback()
             raise
         finally:
-            cursor.close()
+            if cursor:
+                cursor.close()
 
     def create_table(self):
         """确保 tweets 表存在。"""
@@ -103,6 +105,11 @@ class Database:
 
     def close(self):
         """关闭数据库连接。"""
-        if self._connection and self._connection.is_connected():
-            self._connection.close()
-            logger.info("数据库连接已关闭")
+        if self._connection:
+            try:
+                if self._connection.is_connected():
+                    self._connection.close()
+                    logger.info("数据库连接已关闭")
+            except Error:
+                pass
+        self._connection = None
