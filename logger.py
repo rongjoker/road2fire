@@ -12,7 +12,7 @@ def setup_logger(name: str = DEFAULT_LOGGER_NAME,
     """设置并返回一个带按日轮转文件处理器的日志器。"""
     if log_path is None:
         log_dir = os.path.join(os.path.dirname(__file__), "logs")
-        log_path = os.path.join(log_dir, "fire40x2discord.log")
+        log_path = os.path.join(log_dir, f"{DEFAULT_LOGGER_NAME}.log")
 
     logger = logging.getLogger(name)
     logger.setLevel(level)
