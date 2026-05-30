@@ -1,0 +1,358 @@
+[2026-05-30 19:07:44] INFO - login_manager - Cookie 已保存到 C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-0\test_保存并加载Cookie0\test_cookies.json（共 1 条）
+[2026-05-30 19:07:44] WARNING - login_manager - Cookie 文件不存在: C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-0\test_加载不存在的Cookie文件返回空列表0\test_cookies.json
+[2026-05-30 19:07:44] INFO - login_manager - Cookie 已保存到 C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-0\test_Cookie有效_文件存在返回True0\test_cookies.json（共 1 条）
+[2026-05-30 19:07:44] WARNING - login_manager - Cookie 文件不存在: C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-0\test_Cookie有效_文件不存在返回False0\test_cookies.json
+[2026-05-30 19:07:51] INFO - login_manager - Cookie 已保存到 C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-1\test_保存并加载Cookie0\test_cookies.json（共 1 条）
+[2026-05-30 19:07:51] WARNING - login_manager - Cookie 文件不存在: C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-1\test_加载不存在的Cookie文件返回空列表0\test_cookies.json
+[2026-05-30 19:07:51] INFO - login_manager - Cookie 已保存到 C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-1\test_Cookie有效_文件存在返回True0\test_cookies.json（共 1 条）
+[2026-05-30 19:07:51] WARNING - login_manager - Cookie 文件不存在: C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-1\test_Cookie有效_文件不存在返回False0\test_cookies.json
+[2026-05-30 19:11:05] INFO - login_manager - Cookie 已保存到 C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-2\test_保存并加载Cookie0\test_cookies.json（共 1 条）
+[2026-05-30 19:11:05] WARNING - login_manager - Cookie 文件不存在: C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-2\test_加载不存在的Cookie文件返回空列表0\test_cookies.json
+[2026-05-30 19:11:05] INFO - login_manager - Cookie 已保存到 C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-2\test_Cookie有效_文件存在返回True0\test_cookies.json（共 1 条）
+[2026-05-30 19:11:05] WARNING - login_manager - Cookie 文件不存在: C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-2\test_Cookie有效_文件不存在返回False0\test_cookies.json
+[2026-05-30 19:11:16] INFO - login_manager - Cookie 已保存到 C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-3\test_保存并加载Cookie0\test_cookies.json（共 1 条）
+[2026-05-30 19:11:16] WARNING - login_manager - Cookie 文件不存在: C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-3\test_加载不存在的Cookie文件返回空列表0\test_cookies.json
+[2026-05-30 19:11:16] INFO - login_manager - Cookie 已保存到 C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-3\test_Cookie有效_文件存在返回True0\test_cookies.json（共 1 条）
+[2026-05-30 19:11:16] WARNING - login_manager - Cookie 文件不存在: C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-3\test_Cookie有效_文件不存在返回False0\test_cookies.json
+[2026-05-30 19:14:38] INFO - login_manager - Cookie 已保存到 C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-4\test_保存并加载Cookie0\test_cookies.json（共 1 条）
+[2026-05-30 19:14:38] WARNING - login_manager - Cookie 文件不存在: C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-4\test_加载不存在的Cookie文件返回空列表0\test_cookies.json
+[2026-05-30 19:14:38] INFO - login_manager - Cookie 已保存到 C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-4\test_Cookie有效_文件存在返回True0\test_cookies.json（共 1 条）
+[2026-05-30 19:14:38] WARNING - login_manager - Cookie 文件不存在: C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-4\test_Cookie有效_文件不存在返回False0\test_cookies.json
+[2026-05-30 19:14:50] INFO - login_manager - Cookie 已保存到 C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-5\test_保存并加载Cookie0\test_cookies.json（共 1 条）
+[2026-05-30 19:14:50] WARNING - login_manager - Cookie 文件不存在: C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-5\test_加载不存在的Cookie文件返回空列表0\test_cookies.json
+[2026-05-30 19:14:50] INFO - login_manager - Cookie 已保存到 C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-5\test_Cookie有效_文件存在返回True0\test_cookies.json（共 1 条）
+[2026-05-30 19:14:50] WARNING - login_manager - Cookie 文件不存在: C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-5\test_Cookie有效_文件不存在返回False0\test_cookies.json
+[2026-05-30 19:14:59] INFO - login_manager - Cookie 已保存到 C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-6\test_保存并加载Cookie0\test_cookies.json（共 1 条）
+[2026-05-30 19:14:59] WARNING - login_manager - Cookie 文件不存在: C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-6\test_加载不存在的Cookie文件返回空列表0\test_cookies.json
+[2026-05-30 19:14:59] INFO - login_manager - Cookie 已保存到 C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-6\test_Cookie有效_文件存在返回True0\test_cookies.json（共 1 条）
+[2026-05-30 19:14:59] WARNING - login_manager - Cookie 文件不存在: C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-6\test_Cookie有效_文件不存在返回False0\test_cookies.json
+[2026-05-30 19:15:16] INFO - login_manager - Cookie 已保存到 C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-7\test_保存并加载Cookie0\test_cookies.json（共 1 条）
+[2026-05-30 19:15:16] WARNING - login_manager - Cookie 文件不存在: C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-7\test_加载不存在的Cookie文件返回空列表0\test_cookies.json
+[2026-05-30 19:15:16] INFO - login_manager - Cookie 已保存到 C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-7\test_Cookie有效_文件存在返回True0\test_cookies.json（共 1 条）
+[2026-05-30 19:15:16] WARNING - login_manager - Cookie 文件不存在: C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-7\test_Cookie有效_文件不存在返回False0\test_cookies.json
+[2026-05-30 19:30:24] INFO - database - 数据库表 tweets 已确认存在
+[2026-05-30 19:30:24] INFO - fire40x2discord - 执行单次检查模式
+[2026-05-30 19:30:29] INFO - database - 数据库表 tweets 已确认存在
+[2026-05-30 19:30:29] INFO - fire40x2discord - 启动守护进程: 11 个博主，间隔 60 分钟
+[2026-05-30 19:30:29] WARNING - login_manager - Cookie 文件不存在: cookies/x_cookies.json
+[2026-05-30 19:30:29] WARNING - fire40x2discord - 未找到 Cookie，请先执行 'python main.py --login' 登录
+[2026-05-30 19:42:39] INFO - login_manager - Cookie 已保存到 C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-8\test_save_and_load_cookies0\test_cookies.json（共 1 条）
+[2026-05-30 19:42:39] WARNING - login_manager - Cookie 文件不存在: C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-8\test_load_nonexistent_cookie_f0\test_cookies.json
+[2026-05-30 19:42:39] INFO - login_manager - Cookie 已保存到 C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-8\test_has_valid_cookies_returns0\test_cookies.json（共 1 条）
+[2026-05-30 19:42:39] WARNING - login_manager - Cookie 文件不存在: C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-8\test_has_valid_cookies_returns1\test_cookies.json
+[2026-05-30 19:55:16] INFO - crawler - 浏览器已启动
+[2026-05-30 19:55:16] WARNING - login_manager - Cookie 文件不存在: cookies/x_cookies.json
+[2026-05-30 19:55:19] INFO - crawler - 登录页面已打开，请在浏览器中手动登录。
+[2026-05-30 19:57:17] INFO - crawler - 浏览器已关闭
+[2026-05-30 19:59:11] INFO - login_manager - Cookie 已保存到 C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-9\test_save_and_load_cookies0\test_cookies.json（共 1 条）
+[2026-05-30 19:59:11] WARNING - login_manager - Cookie 文件不存在: C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-9\test_load_nonexistent_cookie_f0\test_cookies.json
+[2026-05-30 19:59:11] INFO - login_manager - Cookie 已保存到 C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-9\test_has_valid_cookies_returns0\test_cookies.json（共 1 条）
+[2026-05-30 19:59:11] WARNING - login_manager - Cookie 文件不存在: C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-9\test_has_valid_cookies_returns1\test_cookies.json
+[2026-05-30 19:59:52] INFO - database - 数据库表 tweets 已确认存在
+[2026-05-30 19:59:52] INFO - fire40x2discord - 启动守护进程: 11 个博主，间隔 60 分钟
+[2026-05-30 19:59:52] WARNING - login_manager - Cookie 文件不存在: cookies/x_cookies.json
+[2026-05-30 19:59:52] WARNING - fire40x2discord - 未找到 Cookie，请先执行 'python main.py --login' 登录
+[2026-05-30 19:59:55] INFO - crawler - 浏览器已启动（持久上下文模式）
+[2026-05-30 19:59:55] WARNING - login_manager - Cookie 文件不存在: cookies/x_cookies.json
+[2026-05-30 19:59:55] WARNING - fire40x2discord - Cookie 无效，跳过本轮。执行 --login 重新登录。
+[2026-05-30 19:59:56] INFO - fire40x2discord - 5 分钟后重试...
+[2026-05-30 20:00:45] INFO - login_manager - Cookie 已保存到 C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-10\test_save_and_load_cookies0\test_cookies.json（共 1 条）
+[2026-05-30 20:00:45] WARNING - login_manager - Cookie 文件不存在: C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-10\test_load_nonexistent_cookie_f0\test_cookies.json
+[2026-05-30 20:00:45] INFO - login_manager - Cookie 已保存到 C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-10\test_has_valid_cookies_returns0\test_cookies.json（共 1 条）
+[2026-05-30 20:00:45] WARNING - login_manager - Cookie 文件不存在: C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-10\test_has_valid_cookies_returns1\test_cookies.json
+[2026-05-30 20:00:58] INFO - database - 数据库表 tweets 已确认存在
+[2026-05-30 20:00:58] INFO - fire40x2discord - 启动守护进程: 11 个博主，间隔 60 分钟
+[2026-05-30 20:00:59] INFO - crawler - 浏览器已启动（持久上下文模式）
+[2026-05-30 20:00:59] INFO - fire40x2discord - === 开始新一轮抓取 ===
+[2026-05-30 20:00:59] INFO - crawler - 正在抓取 https://x.com/SRxTrades
+[2026-05-30 20:01:16] INFO - crawler - 找到 @SRxTrades 的 4 条推文元素
+[2026-05-30 20:01:16] INFO - fire40x2discord - @SRxTrades: 抓取到 4 条推文
+[2026-05-30 20:01:16] INFO - fire40x2discord - @SRxTrades: 去重后 4 条新推文
+[2026-05-30 20:01:19] INFO - crawler - 正在抓取 https://x.com/Money_or_Life_X
+[2026-05-30 20:01:38] WARNING - crawler - 未找到 @Money_or_Life_X 的推文元素，可能需要登录
+[2026-05-30 20:01:38] WARNING - crawler - 需要登录才能查看 @Money_or_Life_X 的推文
+[2026-05-30 20:01:38] INFO - fire40x2discord - @Money_or_Life_X: 抓取到 0 条推文
+[2026-05-30 20:01:38] INFO - fire40x2discord - @Money_or_Life_X: 去重后 0 条新推文
+[2026-05-30 20:01:41] INFO - crawler - 正在抓取 https://x.com/OfficialSPX000
+[2026-05-30 20:01:47] INFO - crawler - 找到 @OfficialSPX000 的 4 条推文元素
+[2026-05-30 20:01:47] INFO - fire40x2discord - @OfficialSPX000: 抓取到 4 条推文
+[2026-05-30 20:01:47] INFO - fire40x2discord - @OfficialSPX000: 去重后 4 条新推文
+[2026-05-30 20:01:50] INFO - crawler - 正在抓取 https://x.com/FL0WG0D
+[2026-05-30 20:01:57] INFO - crawler - 找到 @FL0WG0D 的 4 条推文元素
+[2026-05-30 20:01:57] INFO - fire40x2discord - @FL0WG0D: 抓取到 4 条推文
+[2026-05-30 20:01:57] INFO - fire40x2discord - @FL0WG0D: 去重后 4 条新推文
+[2026-05-30 20:02:00] INFO - crawler - 正在抓取 https://x.com/labubu_trader
+[2026-05-30 20:02:05] INFO - crawler - 找到 @labubu_trader 的 7 条推文元素
+[2026-05-30 20:02:05] INFO - fire40x2discord - @labubu_trader: 抓取到 7 条推文
+[2026-05-30 20:02:05] INFO - fire40x2discord - @labubu_trader: 去重后 7 条新推文
+[2026-05-30 20:02:08] INFO - crawler - 正在抓取 https://x.com/ABTradess
+[2026-05-30 20:02:14] INFO - crawler - 找到 @ABTradess 的 6 条推文元素
+[2026-05-30 20:02:15] INFO - fire40x2discord - @ABTradess: 抓取到 6 条推文
+[2026-05-30 20:02:15] INFO - fire40x2discord - @ABTradess: 去重后 6 条新推文
+[2026-05-30 20:02:18] INFO - crawler - 正在抓取 https://x.com/CaProtecTrading
+[2026-05-30 20:02:40] WARNING - crawler - 未找到 @CaProtecTrading 的推文元素，可能需要登录
+[2026-05-30 20:02:40] WARNING - crawler - 需要登录才能查看 @CaProtecTrading 的推文
+[2026-05-30 20:02:40] INFO - fire40x2discord - @CaProtecTrading: 抓取到 0 条推文
+[2026-05-30 20:02:40] INFO - fire40x2discord - @CaProtecTrading: 去重后 0 条新推文
+[2026-05-30 20:02:43] INFO - crawler - 正在抓取 https://x.com/KevinXInvest
+[2026-05-30 20:02:53] INFO - crawler - 找到 @KevinXInvest 的 4 条推文元素
+[2026-05-30 20:02:54] INFO - fire40x2discord - @KevinXInvest: 抓取到 4 条推文
+[2026-05-30 20:02:54] INFO - fire40x2discord - @KevinXInvest: 去重后 4 条新推文
+[2026-05-30 20:02:57] INFO - crawler - 正在抓取 https://x.com/LordWilliamUK
+[2026-05-30 20:03:05] INFO - crawler - 找到 @LordWilliamUK 的 3 条推文元素
+[2026-05-30 20:03:05] INFO - fire40x2discord - @LordWilliamUK: 抓取到 3 条推文
+[2026-05-30 20:03:05] INFO - fire40x2discord - @LordWilliamUK: 去重后 3 条新推文
+[2026-05-30 20:03:08] INFO - crawler - 正在抓取 https://x.com/TrendSpider
+[2026-05-30 20:03:13] INFO - crawler - 找到 @TrendSpider 的 4 条推文元素
+[2026-05-30 20:03:13] INFO - fire40x2discord - @TrendSpider: 抓取到 4 条推文
+[2026-05-30 20:03:13] INFO - fire40x2discord - @TrendSpider: 去重后 4 条新推文
+[2026-05-30 20:03:16] INFO - crawler - 正在抓取 https://x.com/JohnsonZ91127
+[2026-05-30 20:03:23] INFO - crawler - 找到 @JohnsonZ91127 的 4 条推文元素
+[2026-05-30 20:03:23] INFO - fire40x2discord - @JohnsonZ91127: 抓取到 4 条推文
+[2026-05-30 20:03:23] INFO - fire40x2discord - @JohnsonZ91127: 去重后 4 条新推文
+[2026-05-30 20:03:27] INFO - discord_notifier - Discord 推送成功（40 条推文）
+[2026-05-30 20:03:27] INFO - fire40x2discord - 本轮完成: 40 条新推文，耗时 148.7s，推送=True
+[2026-05-30 20:03:27] INFO - fire40x2discord - 等待 3451s 后开始下一轮
+[2026-05-30 20:06:15] INFO - login_manager - Cookie 已保存到 C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-11\test_save_and_load_cookies0\test_cookies.json（共 1 条）
+[2026-05-30 20:06:15] WARNING - login_manager - Cookie 文件不存在: C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-11\test_load_nonexistent_cookie_f0\test_cookies.json
+[2026-05-30 20:06:15] INFO - login_manager - Cookie 已保存到 C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-11\test_has_valid_cookies_returns0\test_cookies.json（共 1 条）
+[2026-05-30 20:06:15] WARNING - login_manager - Cookie 文件不存在: C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-11\test_has_valid_cookies_returns1\test_cookies.json
+[2026-05-30 20:07:19] INFO - database - 数据库表 tweets 已确认存在
+[2026-05-30 20:07:19] INFO - fire40x2discord - 启动守护进程: 11 个博主，间隔 60 分钟
+[2026-05-30 20:07:19] WARNING - login_manager - Cookie 文件不存在: cookies/x_cookies.json
+[2026-05-30 20:07:19] WARNING - fire40x2discord - 未找到 Cookie，请先执行 'python main.py --login' 登录
+[2026-05-30 20:07:19] INFO - crawler - 浏览器已启动（普通模式）
+[2026-05-30 20:07:19] WARNING - login_manager - Cookie 文件不存在: cookies/x_cookies.json
+[2026-05-30 20:07:19] WARNING - fire40x2discord - Cookie 无效，跳过本轮。执行 --login 重新登录。
+[2026-05-30 20:07:20] INFO - fire40x2discord - 5 分钟后重试...
+[2026-05-30 20:07:46] INFO - crawler - 浏览器已启动（普通模式）
+[2026-05-30 20:07:46] WARNING - login_manager - Cookie 文件不存在: cookies/x_cookies.json
+[2026-05-30 20:07:49] INFO - crawler - 登录页面已打开，请在浏览器中手动登录。
+[2026-05-30 20:08:04] INFO - crawler - 浏览器已关闭
+[2026-05-30 20:08:11] INFO - database - 数据库表 tweets 已确认存在
+[2026-05-30 20:08:11] INFO - fire40x2discord - 执行单次检查模式
+[2026-05-30 20:08:12] INFO - crawler - 浏览器已启动（普通模式）
+[2026-05-30 20:08:12] WARNING - login_manager - Cookie 文件不存在: cookies/x_cookies.json
+[2026-05-30 20:08:12] INFO - crawler - 正在抓取 https://x.com/SRxTrades
+[2026-05-30 20:08:20] INFO - crawler - 找到 @SRxTrades 的 4 条推文元素
+[2026-05-30 20:08:21] INFO - fire40x2discord - @SRxTrades: 抓取到 4 条推文
+[2026-05-30 20:08:21] INFO - fire40x2discord - @SRxTrades: 去重后 0 条新推文
+[2026-05-30 20:08:24] WARNING - login_manager - Cookie 文件不存在: cookies/x_cookies.json
+[2026-05-30 20:08:24] INFO - crawler - 正在抓取 https://x.com/Money_or_Life_X
+[2026-05-30 20:08:45] WARNING - crawler - 未找到 @Money_or_Life_X 的推文元素，可能需要登录
+[2026-05-30 20:08:45] WARNING - crawler - 需要登录才能查看 @Money_or_Life_X 的推文
+[2026-05-30 20:08:45] INFO - fire40x2discord - @Money_or_Life_X: 抓取到 0 条推文
+[2026-05-30 20:08:45] INFO - fire40x2discord - @Money_or_Life_X: 去重后 0 条新推文
+[2026-05-30 20:08:48] WARNING - login_manager - Cookie 文件不存在: cookies/x_cookies.json
+[2026-05-30 20:10:42] INFO - crawler - 浏览器已启动（普通模式）
+[2026-05-30 20:10:42] WARNING - login_manager - Cookie 文件不存在: cookies/x_cookies.json
+[2026-05-30 20:10:44] INFO - crawler - 登录页面已打开，请在浏览器中手动登录。
+[2026-05-30 20:14:31] INFO - crawler - 浏览器已关闭
+[2026-05-30 20:14:35] INFO - crawler - 浏览器已启动（普通模式）
+[2026-05-30 20:14:35] WARNING - login_manager - Cookie 文件不存在: cookies/x_cookies.json
+[2026-05-30 20:14:36] INFO - crawler - 登录页面已打开，请在浏览器中手动登录。
+[2026-05-30 20:15:15] INFO - crawler - 浏览器已关闭
+[2026-05-30 20:15:19] INFO - crawler - 浏览器已启动（普通模式）
+[2026-05-30 20:15:19] WARNING - login_manager - Cookie 文件不存在: cookies/x_cookies.json
+[2026-05-30 20:15:20] INFO - crawler - 登录页面已打开，请在浏览器中手动登录。
+[2026-05-30 20:24:01] INFO - login_manager - Cookie 已保存到 C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-12\test_save_and_load_cookies0\test_cookies.json（共 1 条）
+[2026-05-30 20:24:01] WARNING - login_manager - Cookie 文件不存在: C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-12\test_load_nonexistent_cookie_f0\test_cookies.json
+[2026-05-30 20:24:01] INFO - login_manager - Cookie 已保存到 C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-12\test_has_valid_cookies_returns0\test_cookies.json（共 1 条）
+[2026-05-30 20:24:01] WARNING - login_manager - Cookie 文件不存在: C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-12\test_has_valid_cookies_returns1\test_cookies.json
+[2026-05-30 20:25:08] INFO - crawler - 浏览器已启动（持久配置目录: playwright_profile）
+[2026-05-30 20:25:11] INFO - crawler - 登录页面已打开，请在浏览器中登录 X。
+[2026-05-30 20:28:55] INFO - crawler - 浏览器已关闭
+[2026-05-30 20:28:58] INFO - crawler - 浏览器已启动（持久配置目录: playwright_profile）
+[2026-05-30 20:28:59] INFO - crawler - 登录页面已打开，请在浏览器中登录 X。
+[2026-05-30 20:29:10] INFO - crawler - 浏览器已关闭
+[2026-05-30 20:30:47] INFO - login_manager - Cookie 已保存到 C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-13\test_save_and_load_cookies0\test_cookies.json（共 1 条）
+[2026-05-30 20:30:47] WARNING - login_manager - Cookie 文件不存在: C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-13\test_load_nonexistent_cookie_f0\test_cookies.json
+[2026-05-30 20:30:47] INFO - login_manager - Cookie 已保存到 C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-13\test_has_valid_cookies_returns0\test_cookies.json（共 1 条）
+[2026-05-30 20:30:47] WARNING - login_manager - Cookie 文件不存在: C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-13\test_has_valid_cookies_returns1\test_cookies.json
+[2026-05-30 20:31:15] INFO - crawler - 浏览器已启动（持久配置目录: playwright_profile）
+[2026-05-30 20:31:16] INFO - crawler - 登录页面已打开，请在浏览器中登录 X。
+[2026-05-30 20:31:49] INFO - crawler - 浏览器已关闭
+[2026-05-30 20:32:56] INFO - database - 数据库表 tweets 已确认存在
+[2026-05-30 20:32:56] INFO - fire40x2discord - 启动守护进程: 11 个博主，间隔 60 分钟
+[2026-05-30 20:32:56] INFO - crawler - 浏览器已启动（持久配置目录: playwright_profile）
+[2026-05-30 20:32:56] INFO - fire40x2discord - === 开始新一轮抓取 ===
+[2026-05-30 20:32:56] INFO - crawler - 正在抓取 https://x.com/SRxTrades
+[2026-05-30 20:33:03] INFO - crawler - 找到 @SRxTrades 的 4 条推文元素
+[2026-05-30 20:33:04] INFO - fire40x2discord - @SRxTrades: 抓取到 4 条推文
+[2026-05-30 20:33:04] INFO - fire40x2discord - @SRxTrades: 去重后 3 条新推文
+[2026-05-30 20:33:07] INFO - crawler - 正在抓取 https://x.com/Money_or_Life_X
+[2026-05-30 20:33:11] INFO - crawler - 找到 @Money_or_Life_X 的 3 条推文元素
+[2026-05-30 20:33:11] INFO - fire40x2discord - @Money_or_Life_X: 抓取到 3 条推文
+[2026-05-30 20:33:11] INFO - fire40x2discord - @Money_or_Life_X: 去重后 3 条新推文
+[2026-05-30 20:33:15] INFO - crawler - 正在抓取 https://x.com/OfficialSPX000
+[2026-05-30 20:33:20] INFO - crawler - 找到 @OfficialSPX000 的 5 条推文元素
+[2026-05-30 20:33:20] INFO - fire40x2discord - @OfficialSPX000: 抓取到 5 条推文
+[2026-05-30 20:33:20] INFO - fire40x2discord - @OfficialSPX000: 去重后 5 条新推文
+[2026-05-30 20:33:23] INFO - crawler - 正在抓取 https://x.com/FL0WG0D
+[2026-05-30 20:33:29] INFO - crawler - 找到 @FL0WG0D 的 3 条推文元素
+[2026-05-30 20:33:29] INFO - fire40x2discord - @FL0WG0D: 抓取到 3 条推文
+[2026-05-30 20:33:29] INFO - fire40x2discord - @FL0WG0D: 去重后 2 条新推文
+[2026-05-30 20:33:32] INFO - crawler - 正在抓取 https://x.com/labubu_trader
+[2026-05-30 20:33:40] INFO - crawler - 找到 @labubu_trader 的 5 条推文元素
+[2026-05-30 20:33:40] INFO - fire40x2discord - @labubu_trader: 抓取到 5 条推文
+[2026-05-30 20:33:41] INFO - fire40x2discord - @labubu_trader: 去重后 4 条新推文
+[2026-05-30 20:33:44] INFO - crawler - 正在抓取 https://x.com/ABTradess
+[2026-05-30 20:33:49] INFO - crawler - 找到 @ABTradess 的 5 条推文元素
+[2026-05-30 20:33:49] INFO - fire40x2discord - @ABTradess: 抓取到 5 条推文
+[2026-05-30 20:33:49] INFO - fire40x2discord - @ABTradess: 去重后 4 条新推文
+[2026-05-30 20:33:52] INFO - crawler - 正在抓取 https://x.com/CaProtecTrading
+[2026-05-30 20:33:57] INFO - crawler - 找到 @CaProtecTrading 的 4 条推文元素
+[2026-05-30 20:33:57] INFO - fire40x2discord - @CaProtecTrading: 抓取到 4 条推文
+[2026-05-30 20:33:57] INFO - fire40x2discord - @CaProtecTrading: 去重后 4 条新推文
+[2026-05-30 20:34:00] INFO - crawler - 正在抓取 https://x.com/KevinXInvest
+[2026-05-30 20:34:05] INFO - crawler - 找到 @KevinXInvest 的 5 条推文元素
+[2026-05-30 20:34:06] INFO - fire40x2discord - @KevinXInvest: 抓取到 5 条推文
+[2026-05-30 20:34:06] INFO - fire40x2discord - @KevinXInvest: 去重后 4 条新推文
+[2026-05-30 20:34:09] INFO - crawler - 正在抓取 https://x.com/LordWilliamUK
+[2026-05-30 20:34:14] INFO - crawler - 找到 @LordWilliamUK 的 2 条推文元素
+[2026-05-30 20:34:14] INFO - fire40x2discord - @LordWilliamUK: 抓取到 2 条推文
+[2026-05-30 20:34:14] INFO - fire40x2discord - @LordWilliamUK: 去重后 1 条新推文
+[2026-05-30 20:34:17] INFO - crawler - 正在抓取 https://x.com/TrendSpider
+[2026-05-30 20:34:24] INFO - crawler - 找到 @TrendSpider 的 4 条推文元素
+[2026-05-30 20:34:24] INFO - fire40x2discord - @TrendSpider: 抓取到 4 条推文
+[2026-05-30 20:34:24] INFO - fire40x2discord - @TrendSpider: 去重后 0 条新推文
+[2026-05-30 20:34:27] INFO - crawler - 正在抓取 https://x.com/JohnsonZ91127
+[2026-05-30 20:34:34] INFO - crawler - 找到 @JohnsonZ91127 的 3 条推文元素
+[2026-05-30 20:34:34] INFO - fire40x2discord - @JohnsonZ91127: 抓取到 3 条推文
+[2026-05-30 20:34:34] INFO - fire40x2discord - @JohnsonZ91127: 去重后 2 条新推文
+[2026-05-30 20:34:37] ERROR - discord_notifier - Discord Webhook 请求异常: Invalid URL '': No scheme supplied. Perhaps you meant https://?
+[2026-05-30 20:34:37] INFO - fire40x2discord - 本轮完成: 32 条新推文，耗时 100.7s，推送=False
+[2026-05-30 20:34:37] INFO - fire40x2discord - 等待 3499s 后开始下一轮
+[2026-05-30 20:35:58] INFO - database - 数据库表 tweets 已确认存在
+[2026-05-30 20:35:58] INFO - fire40x2discord - 启动守护进程: 4 个博主，间隔 60 分钟
+[2026-05-30 20:35:58] INFO - crawler - 浏览器已启动（持久配置目录: playwright_profile）
+[2026-05-30 20:35:58] INFO - fire40x2discord - === 开始新一轮抓取 ===
+[2026-05-30 20:35:58] INFO - crawler - 正在抓取 https://x.com/SRxTrades
+[2026-05-30 20:36:04] INFO - crawler - 找到 @SRxTrades 的 4 条推文元素
+[2026-05-30 20:36:04] INFO - fire40x2discord - @SRxTrades: 抓取到 4 条推文
+[2026-05-30 20:36:04] INFO - fire40x2discord - @SRxTrades: 去重后 0 条新推文
+[2026-05-30 20:36:07] INFO - crawler - 正在抓取 https://x.com/Money_or_Life_X
+[2026-05-30 20:36:11] INFO - crawler - 找到 @Money_or_Life_X 的 3 条推文元素
+[2026-05-30 20:36:11] INFO - fire40x2discord - @Money_or_Life_X: 抓取到 3 条推文
+[2026-05-30 20:36:11] INFO - fire40x2discord - @Money_or_Life_X: 去重后 0 条新推文
+[2026-05-30 20:36:14] INFO - crawler - 正在抓取 https://x.com/OfficialSPX000
+[2026-05-30 20:36:20] INFO - crawler - 找到 @OfficialSPX000 的 5 条推文元素
+[2026-05-30 20:36:20] INFO - fire40x2discord - @OfficialSPX000: 抓取到 5 条推文
+[2026-05-30 20:36:20] INFO - fire40x2discord - @OfficialSPX000: 去重后 0 条新推文
+[2026-05-30 20:41:24] INFO - discord_notifier - @user_a: Discord 推送成功（2 条推文）
+[2026-05-30 20:41:24] INFO - discord_notifier - @user_b: Discord 推送成功（1 条推文）
+[2026-05-30 20:41:24] INFO - discord_notifier - 本轮无新推文，跳过 Discord 推送
+[2026-05-30 20:41:24] INFO - login_manager - Cookie 已保存到 C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-14\test_save_and_load_cookies0\test_cookies.json（共 1 条）
+[2026-05-30 20:41:24] WARNING - login_manager - Cookie 文件不存在: C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-14\test_load_nonexistent_cookie_f0\test_cookies.json
+[2026-05-30 20:41:24] INFO - login_manager - Cookie 已保存到 C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-14\test_has_valid_cookies_returns0\test_cookies.json（共 1 条）
+[2026-05-30 20:41:24] WARNING - login_manager - Cookie 文件不存在: C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-14\test_has_valid_cookies_returns1\test_cookies.json
+[2026-05-30 20:41:31] INFO - discord_notifier - 本轮无新推文，跳过 Discord 推送
+[2026-05-30 20:41:31] INFO - login_manager - Cookie 已保存到 C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-15\test_save_and_load_cookies0\test_cookies.json（共 1 条）
+[2026-05-30 20:41:31] WARNING - login_manager - Cookie 文件不存在: C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-15\test_load_nonexistent_cookie_f0\test_cookies.json
+[2026-05-30 20:41:31] INFO - login_manager - Cookie 已保存到 C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-15\test_has_valid_cookies_returns0\test_cookies.json（共 1 条）
+[2026-05-30 20:41:31] WARNING - login_manager - Cookie 文件不存在: C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-15\test_has_valid_cookies_returns1\test_cookies.json
+[2026-05-30 20:41:39] INFO - discord_notifier - @user_a: Discord 推送成功（2 条推文）
+[2026-05-30 20:41:39] INFO - discord_notifier - @user_b: Discord 推送成功（1 条推文）
+[2026-05-30 20:41:39] INFO - discord_notifier - 本轮无新推文，跳过 Discord 推送
+[2026-05-30 20:41:39] INFO - login_manager - Cookie 已保存到 C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-16\test_save_and_load_cookies0\test_cookies.json（共 1 条）
+[2026-05-30 20:41:39] WARNING - login_manager - Cookie 文件不存在: C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-16\test_load_nonexistent_cookie_f0\test_cookies.json
+[2026-05-30 20:41:39] INFO - login_manager - Cookie 已保存到 C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-16\test_has_valid_cookies_returns0\test_cookies.json（共 1 条）
+[2026-05-30 20:41:39] WARNING - login_manager - Cookie 文件不存在: C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-16\test_has_valid_cookies_returns1\test_cookies.json
+[2026-05-30 20:42:01] INFO - database - 数据库表 tweets 已确认存在
+[2026-05-30 20:42:01] INFO - fire40x2discord - 启动守护进程: 4 个博主，间隔 60 分钟
+[2026-05-30 20:42:02] INFO - crawler - 浏览器已启动（持久配置目录: playwright_profile）
+[2026-05-30 20:42:02] INFO - fire40x2discord - 发现 72 条未推送的推文，开始补推...
+[2026-05-30 20:42:02] INFO - discord_notifier - @ABTradess: Discord 推送成功（10 条推文）
+[2026-05-30 20:42:03] INFO - discord_notifier - @CaProtecTrading: Discord 推送成功（4 条推文）
+[2026-05-30 20:42:03] INFO - discord_notifier - @FL0WG0D: Discord 推送成功（6 条推文）
+[2026-05-30 20:42:04] INFO - discord_notifier - @JohnsonZ91127: Discord 推送成功（6 条推文）
+[2026-05-30 20:42:05] INFO - discord_notifier - @KevinXInvest: Discord 推送成功（8 条推文）
+[2026-05-30 20:42:06] INFO - discord_notifier - @labubu_trader: Discord 推送成功（11 条推文）
+[2026-05-30 20:42:07] INFO - discord_notifier - @LordWilliamUK: Discord 推送成功（4 条推文）
+[2026-05-30 20:42:07] INFO - discord_notifier - @Money_or_Life_X: Discord 推送成功（3 条推文）
+[2026-05-30 20:42:10] INFO - discord_notifier - @OfficialSPX000: Discord 推送成功（9 条推文）
+[2026-05-30 20:42:10] INFO - discord_notifier - @SRxTrades: Discord 推送成功（7 条推文）
+[2026-05-30 20:42:12] INFO - discord_notifier - @TrendSpider: Discord 推送成功（4 条推文）
+[2026-05-30 20:42:12] INFO - fire40x2discord - 补推完成: 72 条推文已推送并标记
+[2026-05-30 20:42:12] INFO - fire40x2discord - === 开始新一轮抓取 ===
+[2026-05-30 20:42:12] INFO - crawler - 正在抓取 https://x.com/SRxTrades
+[2026-05-30 20:42:19] INFO - crawler - 找到 @SRxTrades 的 4 条推文元素
+[2026-05-30 20:42:19] INFO - fire40x2discord - @SRxTrades: 抓取到 4 条推文
+[2026-05-30 20:42:19] INFO - fire40x2discord - @SRxTrades: 去重后 0 条新推文
+[2026-05-30 20:42:22] INFO - crawler - 正在抓取 https://x.com/Money_or_Life_X
+[2026-05-30 20:42:27] INFO - crawler - 找到 @Money_or_Life_X 的 3 条推文元素
+[2026-05-30 20:42:27] INFO - fire40x2discord - @Money_or_Life_X: 抓取到 3 条推文
+[2026-05-30 20:42:27] INFO - fire40x2discord - @Money_or_Life_X: 去重后 0 条新推文
+[2026-05-30 20:42:30] INFO - crawler - 正在抓取 https://x.com/OfficialSPX000
+[2026-05-30 20:42:37] INFO - crawler - 找到 @OfficialSPX000 的 5 条推文元素
+[2026-05-30 20:42:37] INFO - fire40x2discord - @OfficialSPX000: 抓取到 5 条推文
+[2026-05-30 20:42:37] INFO - fire40x2discord - @OfficialSPX000: 去重后 0 条新推文
+[2026-05-30 20:42:40] INFO - crawler - 正在抓取 https://x.com/FL0WG0D
+[2026-05-30 20:42:44] INFO - crawler - 找到 @FL0WG0D 的 3 条推文元素
+[2026-05-30 20:42:44] INFO - fire40x2discord - @FL0WG0D: 抓取到 3 条推文
+[2026-05-30 20:42:44] INFO - fire40x2discord - @FL0WG0D: 去重后 0 条新推文
+[2026-05-30 20:42:47] INFO - fire40x2discord - 本轮完成: 0 条新推文，耗时 35.3s，推送=None
+[2026-05-30 20:42:47] INFO - fire40x2discord - 等待 3565s 后开始下一轮
+[2026-05-30 20:45:30] INFO - database - 数据库表 tweets 已确认存在
+[2026-05-30 20:45:30] INFO - fire40x2discord - 启动守护进程: 4 个博主，间隔 60 分钟
+[2026-05-30 20:45:30] INFO - crawler - 浏览器已启动（持久配置目录: playwright_profile）
+[2026-05-30 20:45:30] INFO - fire40x2discord - 发现 72 条未推送的推文，开始补推...
+[2026-05-30 20:45:31] INFO - discord_notifier - @ABTradess: Discord 推送成功（10 条推文）
+[2026-05-30 20:45:33] INFO - discord_notifier - @CaProtecTrading: Discord 推送成功（4 条推文）
+[2026-05-30 20:45:33] INFO - discord_notifier - @FL0WG0D: Discord 推送成功（6 条推文）
+[2026-05-30 20:45:34] INFO - discord_notifier - @JohnsonZ91127: Discord 推送成功（6 条推文）
+[2026-05-30 20:45:35] INFO - discord_notifier - @KevinXInvest: Discord 推送成功（8 条推文）
+[2026-05-30 20:45:36] INFO - discord_notifier - @labubu_trader: Discord 推送成功（11 条推文）
+[2026-05-30 20:45:37] INFO - discord_notifier - @LordWilliamUK: Discord 推送成功（4 条推文）
+[2026-05-30 20:45:38] INFO - discord_notifier - @Money_or_Life_X: Discord 推送成功（3 条推文）
+[2026-05-30 20:45:40] INFO - discord_notifier - @OfficialSPX000: Discord 推送成功（9 条推文）
+[2026-05-30 20:45:42] INFO - discord_notifier - @SRxTrades: Discord 推送成功（7 条推文）
+[2026-05-30 20:45:43] INFO - discord_notifier - @TrendSpider: Discord 推送成功（4 条推文）
+[2026-05-30 20:45:43] INFO - fire40x2discord - 补推完成: 72 条推文已推送并标记
+[2026-05-30 20:45:43] INFO - fire40x2discord - === 开始新一轮抓取 ===
+[2026-05-30 20:45:43] INFO - crawler - 正在抓取 https://x.com/SRxTrades
+[2026-05-30 20:45:47] INFO - crawler - 找到 @SRxTrades 的 4 条推文元素
+[2026-05-30 20:45:47] INFO - fire40x2discord - @SRxTrades: 抓取到 4 条推文
+[2026-05-30 20:45:47] INFO - fire40x2discord - @SRxTrades: 去重后 0 条新推文
+[2026-05-30 20:45:50] INFO - crawler - 正在抓取 https://x.com/Money_or_Life_X
+[2026-05-30 20:45:53] INFO - crawler - 找到 @Money_or_Life_X 的 3 条推文元素
+[2026-05-30 20:45:54] INFO - fire40x2discord - @Money_or_Life_X: 抓取到 3 条推文
+[2026-05-30 20:45:54] INFO - fire40x2discord - @Money_or_Life_X: 去重后 0 条新推文
+[2026-05-30 20:45:57] INFO - crawler - 正在抓取 https://x.com/OfficialSPX000
+[2026-05-30 20:46:04] INFO - crawler - 找到 @OfficialSPX000 的 5 条推文元素
+[2026-05-30 20:46:04] INFO - fire40x2discord - @OfficialSPX000: 抓取到 5 条推文
+[2026-05-30 20:46:04] INFO - fire40x2discord - @OfficialSPX000: 去重后 0 条新推文
+[2026-05-30 20:46:07] INFO - crawler - 正在抓取 https://x.com/FL0WG0D
+[2026-05-30 20:46:11] INFO - crawler - 找到 @FL0WG0D 的 3 条推文元素
+[2026-05-30 20:46:11] INFO - fire40x2discord - @FL0WG0D: 抓取到 3 条推文
+[2026-05-30 20:46:11] INFO - fire40x2discord - @FL0WG0D: 去重后 0 条新推文
+[2026-05-30 20:46:14] INFO - fire40x2discord - 本轮完成: 0 条新推文，耗时 31.3s，推送=None
+[2026-05-30 20:46:14] INFO - fire40x2discord - 等待 3569s 后开始下一轮
+[2026-05-30 21:04:30] INFO - discord_notifier - @user_a: Discord 推送成功（2 条推文）
+[2026-05-30 21:04:30] INFO - discord_notifier - @user_b: Discord 推送成功（1 条推文）
+[2026-05-30 21:04:30] INFO - discord_notifier - 本轮无新推文，跳过 Discord 推送
+[2026-05-30 21:04:30] INFO - login_manager - Cookie 已保存到 C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-17\test_save_and_load_cookies0\test_cookies.json（共 1 条）
+[2026-05-30 21:04:30] WARNING - login_manager - Cookie 文件不存在: C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-17\test_load_nonexistent_cookie_f0\test_cookies.json
+[2026-05-30 21:04:30] INFO - login_manager - Cookie 已保存到 C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-17\test_has_valid_cookies_returns0\test_cookies.json（共 1 条）
+[2026-05-30 21:04:30] WARNING - login_manager - Cookie 文件不存在: C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-17\test_has_valid_cookies_returns1\test_cookies.json
+[2026-05-30 21:08:10] INFO - discord_notifier - @user_a: Discord 推送成功（2 条推文）
+[2026-05-30 21:08:10] INFO - discord_notifier - @user_b: Discord 推送成功（1 条推文）
+[2026-05-30 21:08:10] INFO - discord_notifier - 本轮无新推文，跳过 Discord 推送
+[2026-05-30 21:08:10] INFO - login_manager - Cookie 已保存到 C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-18\test_save_and_load_cookies0\test_cookies.json（共 1 条）
+[2026-05-30 21:08:10] WARNING - login_manager - Cookie 文件不存在: C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-18\test_load_nonexistent_cookie_f0\test_cookies.json
+[2026-05-30 21:08:10] INFO - login_manager - Cookie 已保存到 C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-18\test_has_valid_cookies_returns0\test_cookies.json（共 1 条）
+[2026-05-30 21:08:10] WARNING - login_manager - Cookie 文件不存在: C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-18\test_has_valid_cookies_returns1\test_cookies.json
+[2026-05-30 21:08:28] INFO - discord_notifier - @user_a: Discord 推送成功（2 条推文）
+[2026-05-30 21:08:28] INFO - discord_notifier - @user_b: Discord 推送成功（1 条推文）
+[2026-05-30 21:08:28] INFO - discord_notifier - 本轮无新推文，跳过 Discord 推送
+[2026-05-30 21:08:28] INFO - login_manager - Cookie 已保存到 C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-19\test_save_and_load_cookies0\test_cookies.json（共 1 条）
+[2026-05-30 21:08:28] WARNING - login_manager - Cookie 文件不存在: C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-19\test_load_nonexistent_cookie_f0\test_cookies.json
+[2026-05-30 21:08:28] INFO - login_manager - Cookie 已保存到 C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-19\test_has_valid_cookies_returns0\test_cookies.json（共 1 条）
+[2026-05-30 21:08:28] WARNING - login_manager - Cookie 文件不存在: C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-19\test_has_valid_cookies_returns1\test_cookies.json
+[2026-05-30 21:08:36] INFO - discord_notifier - @user_a: Discord 推送成功（2 条推文）
+[2026-05-30 21:08:36] INFO - discord_notifier - @user_b: Discord 推送成功（1 条推文）
+[2026-05-30 21:08:36] INFO - discord_notifier - 本轮无新推文，跳过 Discord 推送
+[2026-05-30 21:08:36] INFO - login_manager - Cookie 已保存到 C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-20\test_save_and_load_cookies0\test_cookies.json（共 1 条）
+[2026-05-30 21:08:36] WARNING - login_manager - Cookie 文件不存在: C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-20\test_load_nonexistent_cookie_f0\test_cookies.json
+[2026-05-30 21:08:36] INFO - login_manager - Cookie 已保存到 C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-20\test_has_valid_cookies_returns0\test_cookies.json（共 1 条）
+[2026-05-30 21:08:36] WARNING - login_manager - Cookie 文件不存在: C:\Users\rongjoker\AppData\Local\Temp\claude\pytest-of-rongjoker\pytest-20\test_has_valid_cookies_returns1\test_cookies.json

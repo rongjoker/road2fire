@@ -15,17 +15,17 @@ def test_sanitize_replaces_video_tags():
     assert "[video]" in result
 
 
-def test_sanitize_replaces_urls():
+def test_sanitize_removes_urls():
     text = "阅读 https://example.com/article"
     result = sanitize_content(text)
-    assert "[link]" in result
+    assert "[link]" not in result
     assert "https://" not in result
 
 
 def test_sanitize_mixed_content():
     text = '图片: <img src="a.jpg"> 和视频: <video src="b.mp4"> 和链接 https://x.com'
     result = sanitize_content(text)
-    assert result == "图片: [img] 和视频: [video] 和链接 [link]"
+    assert result == "图片: [img] 和视频: [video] 和链接"
 
 
 def test_sanitize_plain_text_unchanged():
@@ -39,17 +39,17 @@ def test_sanitize_empty_string():
 
 
 def test_sanitize_url_broken_across_lines():
-    """URL 被换行打断时仍能正确替换。"""
+    """URL 被换行打断时仍能正确移除。"""
     text = "优惠码 http://\ntrendspider.com"
     result = sanitize_content(text)
-    assert "[link]" in result
+    assert "[link]" not in result
     assert "http://" not in result
     assert "trendspider.com" not in result
 
 
 def test_sanitize_https_url_broken_across_lines():
-    """HTTPS URL 被换行打断时仍能正确替换。"""
+    """HTTPS URL 被换行打断时仍能正确移除。"""
     text = "详情 https://\nexample.com/page"
     result = sanitize_content(text)
-    assert "[link]" in result
+    assert "[link]" not in result
     assert "https://" not in result

@@ -3,14 +3,14 @@ interval_minutes: 60
 
 # Discord Webhook 配置
 discord:
-  webhook_url: ""
+  webhook_url: "https://discord.com/api/webhooks/1510262408134791323/4Wl-ccb5ey7GC1qCB9CsfdtQ_IPArs14X4iYGRP4hx1nSFHYsBpqscSqFI6TkK71q1ph"
 
 # MySQL 数据库配置
 database:
   host: "127.0.0.1"
   port: 3306
   user: "root"
-  password: ""
+  password: "921010"
   database: "fire40x2discord"
 
 # Playwright 配置
@@ -22,5 +22,16 @@ playwright:
   persistent_dir: "playwright_profile"
 
 # 要监控的博主列表（X 用户名）
+# 要监控的博主列表（X 用户名）
 followed_users:
   - SRxTrades
+  - Money_or_Life_X
+  - OfficialSPX000
+  - FL0WG0D
+#  - labubu_trader
+#  - ABTradess
+#  - CaProtecTrading
+#  - KevinXInvest
+#  - LordWilliamUK
+#  - TrendSpider
+#  - JohnsonZ91127

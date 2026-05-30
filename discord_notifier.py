@@ -10,6 +10,10 @@ logger = get_logger(__name__)
 MAX_CONTENT_LENGTH = 200  # 每条推文在 Discord 消息中最多显示的字符数
 INDEX_MARKS = "①②③④⑤⑥⑦⑧⑨⑩"
 
+# Discord ANSI 颜色代码
+ANSI_BLUE = "[34m"
+ANSI_RESET = "[0m"
+
 
 class DiscordNotifier:
     """Discord Webhook 推送器。"""
@@ -18,15 +22,15 @@ class DiscordNotifier:
         self.webhook_url = webhook_url
 
     def build_user_summary(self, username: str, tweets: List[Tweet]) -> str:
-        """将某个博主的多条推文格式化为一条 Discord 摘要消息。"""
+        """将某个博主的多条推文格式化为一条 Discord 摘要消息（ANSI 格式）。"""
         if not tweets:
             return ""
 
         now_str = datetime.now().strftime("%Y-%m-%d %H:%M")
-        lines = [f"📡 fire40x2discord 抓取报告 — {now_str}\n"]
-        lines.append(f"━━━━━━━━━━━━━━━━━━━━")
-        lines.append(f"🟦 @{username}（{len(tweets)} 条新推文）")
-        lines.append(f"━━━━━━━━━━━━━━━━━━━━\n")
+        text = f"📡 fire40x2discord 抓取报告 — {now_str}\n"
+        text += f"━━━━━━━━━━━━━━━━━━━━\n"
+        text += f"🟦 @{username}（{len(tweets)} 条新推文）\n"
+        text += f"━━━━━━━━━━━━━━━━━━━━\n\n"
 
         for idx, t in enumerate(tweets, 1):
             content = t.content
@@ -43,15 +47,16 @@ class DiscordNotifier:
             if t.media_info:
                 media_str = " " + " ".join(f"[{m}]" for m in t.media_info)
 
-            lines.append(f"{prefix} {content}{media_str}")
+            text += f"{prefix} {content}{media_str}\n"
 
             if t.posted_at:
                 time_str = t.posted_at.strftime("%Y-%m-%d %H:%M")
-                lines.append(f"🕐 {time_str}")
+                text += f"{ANSI_BLUE}🕐 {time_str}{ANSI_RESET}\n"
 
-            lines.append("")
+            text += "\n"  # 推文之间空行分隔
 
-        return "\n".join(lines).strip()
+        # 外层套上 ansi 代码块，使颜色生效
+        return f"```ansi\n{text.strip()}\n```"
 
     def _send_message(self, message: str) -> bool:
         """发送单条消息到 Discord Webhook。"""
@@ -59,8 +64,12 @@ class DiscordNotifier:
             return True
 
         # Discord Webhook 消息上限 2000 字符，超出则截断
+        # 如果消息是 ansi 代码块，截断后要确保闭合
+        is_ansi_block = message.startswith("```ansi\n")
         if len(message) > 1950:
             message = message[:1947] + "..."
+            if is_ansi_block:
+                message += "\n```"
 
         payload = {"content": message}
         try:
