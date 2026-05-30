@@ -48,9 +48,18 @@ class Crawler:
             user_data_dir=self.persistent_dir,
             headless=self.headless,
             channel="chrome",
+            args=[
+                '--disable-blink-features=AutomationControlled',
+            ],
             viewport={"width": 1280, "height": 720},
             no_viewport=False,
         )
+        # 隐藏自动化特征，防止被 X 检测
+        await self.context.add_init_script("""
+            Object.defineProperty(navigator, 'webdriver', {
+                get: () => undefined
+            });
+        """)
         logger.info(f"浏览器已启动（持久配置目录: {self.persistent_dir}）")
 
     async def stop(self):
@@ -184,6 +193,48 @@ class Crawler:
                 print("⚠️  看起来还没有登录成功，请重试。")
                 return False
             logger.info("X 登录成功，会话已保存到持久配置目录")
+            return True
+        finally:
+            if not page.is_closed():
+                await page.close()
+
+    async def import_cookies(self, cookie_file: str) -> bool:
+        """从 JSON 文件导入 Cookie 到持久配置目录。
+
+        Cookie 文件格式为 Playwright 的 cookies 格式（列表 of dict）。
+        可从 Chrome 浏览器扩展（如 Cookie-Editor）导出。
+        导入后 Cookie 会保存到持久配置目录，后续运行自动复用。
+        """
+        import json
+        import os
+
+        if not os.path.exists(cookie_file):
+            logger.error(f"Cookie 文件不存在: {cookie_file}")
+            return False
+
+        context = await self._get_context()
+        with open(cookie_file, "r", encoding="utf-8") as f:
+            cookies = json.load(f)
+
+        if not isinstance(cookies, list):
+            logger.error("Cookie 文件格式错误：应为 JSON 数组")
+            return False
+
+        await context.add_cookies(cookies)
+        logger.info(f"已导入 {len(cookies)} 条 Cookie")
+
+        # 验证是否生效
+        page = await context.new_page()
+        try:
+            await page.goto("https://x.com/home", wait_until="domcontentloaded",
+                            timeout=self.timeout_ms)
+            await asyncio.sleep(3)
+            # 检查是否有登录按钮
+            login_button = await page.query_selector('a[href="/login"]')
+            if login_button:
+                logger.warning("Cookie 导入后仍显示未登录状态，可能 Cookie 已过期")
+                return False
+            logger.info("Cookie 导入成功，X 已处于登录状态")
             return True
         finally:
             if not page.is_closed():

@@ -174,6 +174,20 @@ async def login_mode(config: dict):
         await crawler.stop()
 
 
+async def import_cookies_mode(config: dict, cookie_file: str):
+    """导入 Cookie 模式：从 JSON 文件导入 Cookie 到持久配置目录。"""
+    crawler = _create_crawler(config, headless=False)
+    await crawler.start()
+    try:
+        success = await crawler.import_cookies(cookie_file)
+        if success:
+            get_logger().info("Cookie 导入成功")
+        else:
+            get_logger().error("Cookie 导入失败")
+    finally:
+        await crawler.stop()
+
+
 def main():
     parser = argparse.ArgumentParser(description="fire40x2discord — X 推文监控工具")
     parser.add_argument("--login", action="store_true",
@@ -182,6 +196,8 @@ def main():
                         help="执行单次抓取+推送测试")
     parser.add_argument("--config", default="config.yaml",
                         help="配置文件路径（默认: config.yaml）")
+    parser.add_argument("--import-cookies", metavar="FILE",
+                        help="从 JSON 文件导入 Cookie（从 Chrome 扩展导出）")
     args = parser.parse_args()
 
     setup_logger()
@@ -193,6 +209,10 @@ def main():
 
     if args.check:
         asyncio.run(run_check(config))
+        return
+
+    if args.import_cookies:
+        asyncio.run(import_cookies_mode(config, args.import_cookies))
         return
 
     # 默认：守护进程模式
