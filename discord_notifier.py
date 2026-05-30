@@ -17,24 +17,33 @@ class DiscordNotifier:
     def __init__(self, webhook_url: str):
         self.webhook_url = webhook_url
 
-    def build_summary(self, tweets: List[Tweet]) -> str:
-        """将推文列表格式化为 Discord 摘要消息。"""
+    def build_summary(self, tweets: List[Tweet], max_chars: int = 0) -> str:
+        """将推文列表格式化为 Discord 摘要消息。
+
+        Args:
+            tweets: 推文列表
+            max_chars: 最大字符数限制（0 表示不限制）。
+                       超出时自动截断末尾博主群组并追加 "… 以及更多推文"。
+        """
         if not tweets:
             return ""
 
         now_str = datetime.now().strftime("%Y-%m-%d %H:%M")
-        lines = [f"📡 fire40x2discord 抓取报告 — {now_str}\n"]
+        header = f"📡 fire40x2discord 抓取报告 — {now_str}\n"
 
         # 按博主分组
         grouped = {}
         for t in tweets:
             grouped.setdefault(t.username, []).append(t)
 
+        # 预构建每个博主的数据块，便于在群组边界处截断
+        blocks = []  # list of list[str]
         for username, user_tweets in grouped.items():
-            lines.append(f"━━━━━━━━━━━━━━━━━━━━")
-            lines.append(f"🟦 @{username}（{len(user_tweets)} 条新推文）")
-            lines.append(f"━━━━━━━━━━━━━━━━━━━━\n")
-
+            block_lines = [
+                f"━━━━━━━━━━━━━━━━━━━━",
+                f"🟦 @{username}（{len(user_tweets)} 条新推文）",
+                f"━━━━━━━━━━━━━━━━━━━━\n",
+            ]
             for idx, t in enumerate(user_tweets, 1):
                 content = t.content
                 if len(content) > MAX_CONTENT_LENGTH:
@@ -44,20 +53,36 @@ class DiscordNotifier:
                     prefix = INDEX_MARKS[idx - 1]
                 else:
                     prefix = f"[{idx}]"
-                lines.append(f"{prefix} {content}")
+                block_lines.append(f"{prefix} {content}")
 
                 if t.media_info:
                     media_str = " ".join(f"[{m}]" for m in t.media_info)
-                    lines.append(media_str)
+                    block_lines.append(media_str)
 
                 if t.posted_at:
                     time_str = t.posted_at.strftime("%Y-%m-%d %H:%M")
-                    lines.append(f"🕐 {time_str}")
+                    block_lines.append(f"🕐 {time_str}")
 
-                lines.append("")
+                block_lines.append("")
+            block_lines.append("")
+            blocks.append(block_lines)
 
-            lines.append("")
+        if max_chars > 0:
+            # 逐块添加，超限时截断并追加提示
+            result_lines = [header]
+            for block_lines in blocks:
+                candidate = result_lines + block_lines
+                if len("\n".join(candidate).strip()) > max_chars:
+                    result = "\n".join(result_lines).strip()
+                    result += "\n\n… 以及更多推文"
+                    return result
+                result_lines.extend(block_lines)
+            return "\n".join(result_lines).strip()
 
+        # 无限制：合并所有块
+        lines = [header]
+        for block_lines in blocks:
+            lines.extend(block_lines)
         return "\n".join(lines).strip()
 
     def send(self, tweets: List[Tweet]) -> bool:
@@ -66,7 +91,8 @@ class DiscordNotifier:
             logger.info("本轮无新推文，跳过 Discord 推送")
             return True
 
-        message = self.build_summary(tweets)
+        # Discord Webhook 消息上限 2000 字符，保留 50 字符缓冲区
+        message = self.build_summary(tweets, max_chars=1950)
         if not message:
             return True
 
