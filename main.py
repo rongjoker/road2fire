@@ -101,18 +101,19 @@ async def daemon_loop(config: dict):
     dedup = DedupEngine(db)
     usernames = config.get("followed_users", [])
     interval_minutes = config.get("interval_minutes", 60)
+    use_persistent = bool(pw_config.get("user_data_dir"))
 
     logger.info(f"启动守护进程: {len(usernames)} 个博主，"
                 f"间隔 {interval_minutes} 分钟")
 
-    if not login_manager.has_valid_cookies():
+    if not use_persistent and not login_manager.has_valid_cookies():
         logger.warning("未找到 Cookie，请先执行 'python main.py --login' 登录")
 
     await crawler.start()
 
     try:
         while True:
-            if not login_manager.has_valid_cookies():
+            if not use_persistent and not login_manager.has_valid_cookies():
                 logger.warning("Cookie 无效，跳过本轮。"
                                "执行 --login 重新登录。")
                 notifier.send_auth_failure()
