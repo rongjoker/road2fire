@@ -49,15 +49,22 @@ class Crawler:
         p = await async_playwright().start()
         self.playwright = p
         if self.user_data_dir:
-            # 持久上下文模式：复用 Chrome 用户数据目录
-            # 这样可以直接使用 Chrome 中已有的 X 登录状态
-            self.context = await p.chromium.launch_persistent_context(
-                user_data_dir=self.user_data_dir,
-                headless=self.headless,
-                viewport={"width": 1280, "height": 720},
-                no_viewport=False,
-            )
-            logger.info(f"浏览器已启动（持久上下文模式）")
+            # 持久上下文模式：启动真实 Chrome 并复用用户数据目录
+            # channel="chrome" 让 Playwright 使用你安装的 Chrome，而非内置 Chromium
+            # 注意：运行前需要关闭已打开的 Chrome，否则会因用户数据目录被锁定而失败
+            try:
+                self.context = await p.chromium.launch_persistent_context(
+                    user_data_dir=self.user_data_dir,
+                    headless=self.headless,
+                    channel="chrome",
+                    viewport={"width": 1280, "height": 720},
+                    no_viewport=False,
+                )
+                logger.info("浏览器已启动（持久上下文模式 — 真实 Chrome）")
+            except Exception as e:
+                if "lockfile" in str(e).lower() or "locked" in str(e).lower():
+                    logger.error("Chrome 用户数据目录被锁定！请先关闭所有 Chrome 窗口再重试。")
+                raise
         else:
             # 普通模式：启动独立浏览器实例
             self.browser = await p.chromium.launch(headless=self.headless)
