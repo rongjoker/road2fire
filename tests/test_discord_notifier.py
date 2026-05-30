@@ -4,7 +4,7 @@ from models import Tweet
 from discord_notifier import DiscordNotifier
 
 
-def test_构建摘要_单用户():
+def test_build_summary_single_user():
     notifier = DiscordNotifier(webhook_url="https://discord.com/api/webhooks/test")
     tweets = [
         Tweet(tweet_id="1", username="user1", content="你好",
@@ -19,7 +19,7 @@ def test_构建摘要_单用户():
     assert "②" in summary
 
 
-def test_构建摘要_多用户():
+def test_build_summary_multiple_users():
     notifier = DiscordNotifier(webhook_url="https://discord.com/api/webhooks/test")
     tweets = [
         Tweet(tweet_id="1", username="user_a", content="A 的消息",
@@ -32,7 +32,7 @@ def test_构建摘要_多用户():
     assert "@user_b" in summary
 
 
-def test_构建摘要_包含媒体标记():
+def test_build_summary_with_media_markers():
     notifier = DiscordNotifier(webhook_url="https://discord.com/api/webhooks/test")
     tweets = [
         Tweet(tweet_id="1", username="u", content="查看 [img] [video]",
@@ -44,13 +44,13 @@ def test_构建摘要_包含媒体标记():
     assert "[video]" in summary
 
 
-def test_构建摘要_空列表返回空字符串():
+def test_build_summary_empty_list_returns_empty_string():
     notifier = DiscordNotifier(webhook_url="https://discord.com/api/webhooks/test")
     summary = notifier.build_summary([])
     assert summary == ""
 
 
-def test_长内容截断():
+def test_long_content_truncated():
     notifier = DiscordNotifier(webhook_url="https://discord.com/api/webhooks/test")
     long = "a" * 500
     tweet = Tweet(tweet_id="1", username="u", content=long,
@@ -60,7 +60,7 @@ def test_长内容截断():
     assert len(summary) < 700
 
 
-def test_推文序号_超过10条使用数字():
+def test_tweet_index_uses_numbers_after_10():
     notifier = DiscordNotifier(webhook_url="https://discord.com/api/webhooks/test")
     tweets = [
         Tweet(tweet_id=str(i), username="u", content=f"推文{i}",
@@ -68,12 +68,11 @@ def test_推文序号_超过10条使用数字():
         for i in range(15)
     ]
     summary = notifier.build_summary(tweets)
-    assert "[11]" in summary  # 第11条使用数字编号
+    assert "[11]" in summary
 
 
-def test_max_chars_截断末尾群组():
+def test_max_chars_truncates_last_group():
     notifier = DiscordNotifier(webhook_url="https://discord.com/api/webhooks/test")
-    # 两个用户，每个 5 条推文，构建足够长的消息
     tweets = []
     for user in ["user_a", "user_b"]:
         for i in range(5):
@@ -84,15 +83,13 @@ def test_max_chars_截断末尾群组():
                     posted_at=datetime(2026, 5, 30, 14, 0, 0),
                 )
             )
-    # 使用介于 user_a 块和 user_a+user_b 块之间的限制
-    # header (~45) + user_a(~600) ≈ 645, header+user_a+user_b ≈ 1250
     summary = notifier.build_summary(tweets, max_chars=800)
     assert "user_a" in summary
     assert "user_b" not in summary
     assert "… 以及更多推文" in summary
 
 
-def test_max_chars_不截断_小于限制():
+def test_max_chars_does_not_truncate_under_limit():
     notifier = DiscordNotifier(webhook_url="https://discord.com/api/webhooks/test")
     tweets = [
         Tweet(tweet_id="1", username="u", content="短消息",
@@ -103,12 +100,11 @@ def test_max_chars_不截断_小于限制():
     assert "以及更多推文" not in summary
 
 
-def test_max_chars_零表示不限制():
+def test_max_chars_zero_means_no_limit():
     notifier = DiscordNotifier(webhook_url="https://discord.com/api/webhooks/test")
     tweets = [
         Tweet(tweet_id="1", username="u", content="消息",
               posted_at=datetime(2026, 5, 30, 14, 0, 0)),
     ]
-    # 即使设 max_chars=0 也不应截断
     summary = notifier.build_summary(tweets, max_chars=0)
     assert "消息" in summary

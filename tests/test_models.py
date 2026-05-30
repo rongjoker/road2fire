@@ -4,7 +4,7 @@ from datetime import datetime
 from models import Tweet
 
 
-def test_tweet_创建():
+def test_tweet_creation():
     t = Tweet(
         tweet_id="123456",
         username="elonmusk",
@@ -18,7 +18,7 @@ def test_tweet_创建():
     assert t.content == "Hello world"
 
 
-def test_tweet_media_info_默认空列表():
+def test_tweet_media_info_defaults_to_empty_list():
     t = Tweet(
         tweet_id="789",
         username="jack",
@@ -47,7 +47,7 @@ def test_tweet_to_dict():
 
 
 def test_tweet_to_dict_none_datetimes():
-    """to_dict 当 posted_at 和 fetched_at 均为 None 时保留 None。"""
+    """to_dict keeps None when posted_at and fetched_at are None."""
     t = Tweet(
         tweet_id="1",
         username="user",
@@ -79,7 +79,7 @@ def test_tweet_from_dict():
 
 
 def test_tweet_from_dict_missing_optional_keys():
-    """from_dict 处理缺少可选键的情况。"""
+    """from_dict handles missing optional keys gracefully."""
     data = {
         "tweet_id": "3",
         "username": "user3",
@@ -96,7 +96,7 @@ def test_tweet_from_dict_missing_optional_keys():
 
 
 def test_tweet_from_dict_media_info_already_list():
-    """from_dict 当 media_info 已为 Python 列表时正常处理。"""
+    """from_dict handles when media_info is already a Python list."""
     data = {
         "tweet_id": "4",
         "username": "user4",
@@ -112,7 +112,7 @@ def test_tweet_from_dict_media_info_already_list():
 
 
 def test_tweet_roundtrip():
-    """序列化再反序列化后字段保持一致。"""
+    """Serialization roundtrip preserves all fields."""
     original = Tweet(
         tweet_id="42",
         username="roundtrip",
