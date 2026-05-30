@@ -116,16 +116,14 @@ class Crawler:
 
     async def _extract_tweet(self, element, username: str) -> Optional[Tweet]:
         """从推文 DOM 元素中提取结构化数据。"""
-        # 提取推文 ID
-        tweet_id = await element.get_attribute("data-tweet-id")
-        if not tweet_id:
-            # 尝试从推文链接中提取
-            link = await element.query_selector('a[href*="/status/"]')
-            if link:
-                href = await link.get_attribute("href")
-                if href and "/status/" in href:
-                    tweet_id = href.split("/status/")[-1].split("?")[0]
-
+        # 从推文链接中提取 ID（data-tweet-id 在现代 X HTML 中可能不存在）
+        link = await element.query_selector('a[href*="/status/"]')
+        if not link:
+            return None
+        href = await link.get_attribute("href")
+        if not href or "/status/" not in href:
+            return None
+        tweet_id = href.split("/status/")[-1].split("?")[0]
         if not tweet_id:
             return None
 
