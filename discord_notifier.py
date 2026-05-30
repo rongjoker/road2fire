@@ -37,11 +37,13 @@ class DiscordNotifier:
                 prefix = INDEX_MARKS[idx - 1]
             else:
                 prefix = f"[{idx}]"
-            lines.append(f"{prefix} {content}")
 
+            # 媒体标记拼接到内容末尾
+            media_str = ""
             if t.media_info:
-                media_str = " ".join(f"[{m}]" for m in t.media_info)
-                lines.append(media_str)
+                media_str = " " + " ".join(f"[{m}]" for m in t.media_info)
+
+            lines.append(f"{prefix} {content}{media_str}")
 
             if t.posted_at:
                 time_str = t.posted_at.strftime("%Y-%m-%d %H:%M")

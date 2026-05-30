@@ -36,3 +36,20 @@ def test_sanitize_plain_text_unchanged():
 
 def test_sanitize_empty_string():
     assert sanitize_content("") == ""
+
+
+def test_sanitize_url_broken_across_lines():
+    """URL 被换行打断时仍能正确替换。"""
+    text = "优惠码 http://\ntrendspider.com"
+    result = sanitize_content(text)
+    assert "[link]" in result
+    assert "http://" not in result
+    assert "trendspider.com" not in result
+
+
+def test_sanitize_https_url_broken_across_lines():
+    """HTTPS URL 被换行打断时仍能正确替换。"""
+    text = "详情 https://\nexample.com/page"
+    result = sanitize_content(text)
+    assert "[link]" in result
+    assert "https://" not in result

@@ -21,7 +21,9 @@ def sanitize_content(text: str) -> str:
     """将推文中的媒体标签和链接替换为占位符，避免 Discord 渲染。"""
     text = re.sub(r'<img[^>]*>', '[img]', text)
     text = re.sub(r'<video[^>]*>', '[video]', text)
-    text = re.sub(r'https?://\S+', '[link]', text)
+    # 处理被换行打断的 URL："http://\ntrendspider.com" → "http://trendspider.com"
+    text = re.sub(r'(https?://)\s*\n\s*', r'\1', text)
+    text = re.sub(r'(https?://\S+)', r'[link]', text)
     return text.strip()
 
 
