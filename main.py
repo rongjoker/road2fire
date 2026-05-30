@@ -4,7 +4,7 @@ fire40x2discord — X(Twitter) 推文监控与 Discord 推送工具
 
 用法:
     python main.py          启动守护进程
-    python main.py --login  登录 X 并保存 Cookie
+    python main.py --login  登录 X（浏览器中手动登录）
     python main.py --check  立即执行一次抓取+推送（测试用）
 """
 
@@ -17,7 +17,6 @@ import yaml
 
 from logger import setup_logger, get_logger
 from database import Database
-from login_manager import LoginManager
 from crawler import Crawler
 from dedup import DedupEngine
 from discord_notifier import DiscordNotifier
@@ -80,6 +79,16 @@ async def run_once(crawler: Crawler, dedup: DedupEngine,
     return results
 
 
+def _create_crawler(config: dict, headless: bool = None) -> Crawler:
+    """从配置创建 Crawler 实例。"""
+    pw_config = config.get("playwright", {})
+    return Crawler(
+        persistent_dir=pw_config.get("persistent_dir", "playwright_profile"),
+        headless=pw_config.get("headless", True) if headless is None else headless,
+        timeout_ms=pw_config.get("timeout_ms", 30000),
+    )
+
+
 async def daemon_loop(config: dict):
     """守护进程主循环。"""
     logger = get_logger()
@@ -87,40 +96,19 @@ async def daemon_loop(config: dict):
     db = Database(**db_config)
     db.create_table()
 
-    login_manager = LoginManager(
-        cookie_file=config.get("cookie_file", "cookies/x_cookies.json")
-    )
-    pw_config = config.get("playwright", {})
-    crawler = Crawler(
-        login_manager=login_manager,
-        headless=pw_config.get("headless", True),
-        timeout_ms=pw_config.get("timeout_ms", 30000),
-        user_data_dir=pw_config.get("user_data_dir"),
-    )
+    crawler = _create_crawler(config)
     notifier = DiscordNotifier(webhook_url=config["discord"]["webhook_url"])
     dedup = DedupEngine(db)
     usernames = config.get("followed_users", [])
     interval_minutes = config.get("interval_minutes", 60)
-    use_persistent = bool(pw_config.get("user_data_dir"))
 
     logger.info(f"启动守护进程: {len(usernames)} 个博主，"
                 f"间隔 {interval_minutes} 分钟")
-
-    if not use_persistent and not login_manager.has_valid_cookies():
-        logger.warning("未找到 Cookie，请先执行 'python main.py --login' 登录")
 
     await crawler.start()
 
     try:
         while True:
-            if not use_persistent and not login_manager.has_valid_cookies():
-                logger.warning("Cookie 无效，跳过本轮。"
-                               "执行 --login 重新登录。")
-                notifier.send_auth_failure()
-                logger.info("5 分钟后重试...")
-                await asyncio.sleep(300)
-                continue
-
             start_time = time.time()
             logger.info("=== 开始新一轮抓取 ===")
             results = await run_once(crawler, dedup, db, notifier, usernames)
@@ -151,16 +139,7 @@ async def run_check(config: dict):
     db = Database(**db_config)
     db.create_table()
 
-    login_manager = LoginManager(
-        cookie_file=config.get("cookie_file", "cookies/x_cookies.json")
-    )
-    pw_config = config.get("playwright", {})
-    crawler = Crawler(
-        login_manager=login_manager,
-        headless=pw_config.get("headless", True),
-        timeout_ms=pw_config.get("timeout_ms", 30000),
-        user_data_dir=pw_config.get("user_data_dir"),
-    )
+    crawler = _create_crawler(config)
     notifier = DiscordNotifier(webhook_url=config["discord"]["webhook_url"])
     dedup = DedupEngine(db)
     usernames = config.get("followed_users", [])
@@ -181,45 +160,9 @@ async def run_check(config: dict):
         db.close()
 
 
-def main():
-    parser = argparse.ArgumentParser(description="fire40x2discord — X 推文监控工具")
-    parser.add_argument("--login", action="store_true",
-                        help="登录 X 并保存 Cookie")
-    parser.add_argument("--check", action="store_true",
-                        help="执行单次抓取+推送测试")
-    parser.add_argument("--config", default="config.yaml",
-                        help="配置文件路径（默认: config.yaml）")
-    args = parser.parse_args()
-
-    setup_logger()
-    logger = get_logger()
-
-    config = load_config(args.config)
-
-    if args.login:
-        # 登录模式
-        asyncio.run(_login_mode(config))
-        return
-
-    if args.check:
-        # 单次检查模式
-        asyncio.run(run_check(config))
-        return
-
-    # 默认：守护进程模式
-    asyncio.run(daemon_loop(config))
-
-
-async def _login_mode(config: dict):
-    """登录模式：打开浏览器让用户手动登录。"""
-    login_manager = LoginManager(
-        cookie_file=config.get("cookie_file", "cookies/x_cookies.json")
-    )
-    pw_config = config.get("playwright", {})
-    crawler = Crawler(
-        login_manager=login_manager, headless=False,
-        user_data_dir=pw_config.get("user_data_dir"),
-    )
+async def login_mode(config: dict):
+    """登录模式：打开浏览器让用户手动登录 X，登录状态自动保存。"""
+    crawler = _create_crawler(config, headless=False)
     await crawler.start()
     try:
         success = await crawler.run_login_flow()
@@ -229,6 +172,31 @@ async def _login_mode(config: dict):
             get_logger().error("登录失败")
     finally:
         await crawler.stop()
+
+
+def main():
+    parser = argparse.ArgumentParser(description="fire40x2discord — X 推文监控工具")
+    parser.add_argument("--login", action="store_true",
+                        help="登录 X 并保存会话")
+    parser.add_argument("--check", action="store_true",
+                        help="执行单次抓取+推送测试")
+    parser.add_argument("--config", default="config.yaml",
+                        help="配置文件路径（默认: config.yaml）")
+    args = parser.parse_args()
+
+    setup_logger()
+    config = load_config(args.config)
+
+    if args.login:
+        asyncio.run(login_mode(config))
+        return
+
+    if args.check:
+        asyncio.run(run_check(config))
+        return
+
+    # 默认：守护进程模式
+    asyncio.run(daemon_loop(config))
 
 
 if __name__ == "__main__":
