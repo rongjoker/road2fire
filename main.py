@@ -79,6 +79,24 @@ async def run_once(crawler: Crawler, dedup: DedupEngine,
     return results
 
 
+async def push_unpushed_tweets(db: Database, notifier: DiscordNotifier):
+    """启动时检查数据库中的未推送推文，补推后标记为已推送。"""
+    logger = get_logger()
+    unpushed = db.get_unpushed_tweets()
+    if not unpushed:
+        logger.info("数据库中无未推送的推文")
+        return
+
+    logger.info(f"发现 {len(unpushed)} 条未推送的推文，开始补推...")
+    success = notifier.send(unpushed)
+    if success:
+        tweet_ids = [t.tweet_id for t in unpushed]
+        db.mark_tweets_pushed(tweet_ids)
+        logger.info(f"补推完成: {len(tweet_ids)} 条推文已推送并标记")
+    else:
+        logger.warning("补推过程中部分推送失败，将在下一轮重试")
+
+
 def _create_crawler(config: dict, headless: bool = None) -> Crawler:
     """从配置创建 Crawler 实例。"""
     pw_config = config.get("playwright", {})
@@ -106,6 +124,9 @@ async def daemon_loop(config: dict):
                 f"间隔 {interval_minutes} 分钟")
 
     await crawler.start()
+
+    # 启动时先检查并补推未推送的推文
+    await push_unpushed_tweets(db, notifier)
 
     try:
         while True:

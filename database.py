@@ -103,6 +103,25 @@ class Database:
             else:
                 raise
 
+    def get_unpushed_tweets(self) -> List[Tweet]:
+        """获取所有未推送的推文，按用户名和发布时间排序。"""
+        rows = self.execute(
+            "SELECT * FROM tweets WHERE pushed = 0 ORDER BY username, posted_at"
+        )
+        return [Tweet.from_dict(row) for row in rows]
+
+    def mark_tweets_pushed(self, tweet_ids: List[str]):
+        """将指定推文标记为已推送。"""
+        if not tweet_ids:
+            return
+        # 使用参数化查询，一次性更新所有 ID
+        placeholders = ",".join(["%s"] * len(tweet_ids))
+        self.execute(
+            f"UPDATE tweets SET pushed = 1 WHERE tweet_id IN ({placeholders})",
+            tuple(tweet_ids),
+        )
+        logger.debug(f"已将 {len(tweet_ids)} 条推文标记为已推送")
+
     def close(self):
         """关闭数据库连接。"""
         if self._connection:
