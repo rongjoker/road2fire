@@ -1,0 +1,105 @@
+import json
+from datetime import datetime
+from typing import List
+import requests
+from models import Tweet
+from logger import get_logger
+
+logger = get_logger(__name__)
+
+MAX_CONTENT_LENGTH = 200  # 每条推文在 Discord 消息中最多显示的字符数
+INDEX_MARKS = "①②③④⑤⑥⑦⑧⑨⑩"
+
+
+class DiscordNotifier:
+    """Discord Webhook 推送器。"""
+
+    def __init__(self, webhook_url: str):
+        self.webhook_url = webhook_url
+
+    def build_summary(self, tweets: List[Tweet]) -> str:
+        """将推文列表格式化为 Discord 摘要消息。"""
+        if not tweets:
+            return ""
+
+        now_str = datetime.now().strftime("%Y-%m-%d %H:%M")
+        lines = [f"📡 fire40x2discord 抓取报告 — {now_str}\n"]
+
+        # 按博主分组
+        grouped = {}
+        for t in tweets:
+            grouped.setdefault(t.username, []).append(t)
+
+        for username, user_tweets in grouped.items():
+            lines.append(f"━━━━━━━━━━━━━━━━━━━━")
+            lines.append(f"🟦 @{username}（{len(user_tweets)} 条新推文）")
+            lines.append(f"━━━━━━━━━━━━━━━━━━━━\n")
+
+            for idx, t in enumerate(user_tweets, 1):
+                content = t.content
+                if len(content) > MAX_CONTENT_LENGTH:
+                    content = content[:MAX_CONTENT_LENGTH] + "..."
+
+                if idx <= 10:
+                    prefix = INDEX_MARKS[idx - 1]
+                else:
+                    prefix = f"[{idx}]"
+                lines.append(f"{prefix} {content}")
+
+                if t.media_info:
+                    media_str = " ".join(f"[{m}]" for m in t.media_info)
+                    lines.append(media_str)
+
+                if t.posted_at:
+                    time_str = t.posted_at.strftime("%Y-%m-%d %H:%M")
+                    lines.append(f"🕐 {time_str}")
+
+                lines.append("")
+
+            lines.append("")
+
+        return "\n".join(lines).strip()
+
+    def send(self, tweets: List[Tweet]) -> bool:
+        """将新推文推送到 Discord。没有新推文时不发送。"""
+        if not tweets:
+            logger.info("本轮无新推文，跳过 Discord 推送")
+            return True
+
+        message = self.build_summary(tweets)
+        if not message:
+            return True
+
+        payload = {"content": message}
+        try:
+            resp = requests.post(
+                self.webhook_url,
+                data=json.dumps(payload),
+                headers={"Content-Type": "application/json"},
+                timeout=15,
+            )
+            if resp.status_code in (200, 204):
+                logger.info(f"Discord 推送成功（{len(tweets)} 条推文）")
+                return True
+            else:
+                logger.error(f"Discord Webhook 失败: {resp.status_code} {resp.text}")
+                return False
+        except requests.RequestException as e:
+            logger.error(f"Discord Webhook 请求异常: {e}")
+            return False
+
+    def send_auth_failure(self) -> bool:
+        """发送登录失效告警到 Discord。"""
+        payload = {
+            "content": "⚠️ fire40x2discord：X 登录已过期，请执行 `python main.py --login` 重新登录"
+        }
+        try:
+            resp = requests.post(
+                self.webhook_url,
+                data=json.dumps(payload),
+                headers={"Content-Type": "application/json"},
+                timeout=15,
+            )
+            return resp.status_code in (200, 204)
+        except requests.RequestException:
+            return False
