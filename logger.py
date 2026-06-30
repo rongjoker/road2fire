@@ -1,9 +1,27 @@
 import logging
 import os
+import shutil
 from logging.handlers import TimedRotatingFileHandler
 
 _loggers: dict[str, logging.Logger] = {}
 DEFAULT_LOGGER_NAME = "fire40x2discord"
+
+
+def _safe_rotator(source: str, dest: str):
+    """Windows 安全的日志轮转：复制内容到归档文件，然后清空源文件。
+
+    避免 os.rename() 在 Windows 上因文件被其他进程锁定时触发
+    PermissionError: [WinError 32] 错误。
+    """
+    # 确保目标目录存在
+    os.makedirs(os.path.dirname(dest), exist_ok=True)
+
+    # 复制源文件内容到归档文件
+    shutil.copy2(source, dest)
+
+    # 清空源文件（保持文件句柄有效，不需要 rename）
+    with open(source, "w", encoding="utf-8") as f:
+        pass
 
 
 def setup_logger(name: str = DEFAULT_LOGGER_NAME,
@@ -28,6 +46,7 @@ def setup_logger(name: str = DEFAULT_LOGGER_NAME,
             file_handler = TimedRotatingFileHandler(
                 log_path, when="midnight", backupCount=30, encoding="utf-8"
             )
+            file_handler.rotator = _safe_rotator
             file_handler.setFormatter(formatter)
             logger.addHandler(file_handler)
         except (OSError, PermissionError):

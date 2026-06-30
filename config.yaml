@@ -3,7 +3,7 @@ interval_minutes: 60
 
 # Discord Webhook 配置
 discord:
-  webhook_url: "https://discord.com/api/webhooks/1510262408134791323/4Wl-ccb5ey7GC1qCB9CsfdtQ_IPArs14X4iYGRP4hx1nSFHYsBpqscSqFI6TkK71q1ph"
+  webhook_url: "https://discord.com/api/webhooks/1510245281504165940/Qjz5Okp6vguh47Q2O0lvXCAtEY_T6DdAmGf6nCIdGpyeo0J0r-TaI9xZwsP83wspjY3w"
 
 # MySQL 数据库配置
 database:
@@ -28,10 +28,10 @@ followed_users:
   - Money_or_Life_X
   - OfficialSPX000
   - FL0WG0D
-#  - labubu_trader
-#  - ABTradess
-#  - CaProtecTrading
-#  - KevinXInvest
-#  - LordWilliamUK
-#  - TrendSpider
-#  - JohnsonZ91127
+  - labubu_trader
+  - ABTradess
+  - CaProtecTrading
+  - KevinXInvest
+  - LordWilliamUK
+  - TrendSpider
+  - JohnsonZ91127
